@@ -45,7 +45,175 @@ for i in range(row):
       case _:
          print(".", end=" ")
   print()
+class player:
+  def __init__(self,name,position,preferred_foot,weak_foot,traits):
+    self.name =name
+    self.position =position
+    self.prefered_foot= preferred_foot
+    self.weak_foot=weak_foot
+    self.traits=traits
 
+TRAIT_ZONES = {
+    "box_to_box": [
+        (defensive_third, centre),
+        (middle_third, centre),
+        (attacking_third, centre)
+    ],
+    "box_to_box_lm": [
+        (defensive_third, left_wing),
+        (middle_third, left_wing),
+        (middle_third, left_halfspace),
+        (attacking_third, left_wing)
+    ],
+    "box_to_box_rm": [
+        (defensive_third, right_wing),
+        (middle_third, right_wing),
+        (middle_third, right_halfspace),
+        (attacking_third, right_wing),
+        (attacking_third, centre)
+    ],
+    "poacher": [
+        (attacking_third, centre)
+    ],
+    "target_man": [
+        (middle_third, centre),
+        (attacking_third, centre)
+    ],
+    "false_9": [
+        (middle_third, centre),
+        (attacking_third, centre),
+        (attacking_third, left_halfspace),
+        (attacking_third, right_halfspace)
+    ],
+    "inverted_lw": [
+        (middle_third, left_wing),
+        (attacking_third, left_wing),
+        (attacking_third, left_halfspace),
+        (attacking_third, centre)
+    ],
+    "inverted_rw": [
+        (middle_third, right_wing),
+        (attacking_third, right_wing),
+        (attacking_third, right_halfspace),
+        (attacking_third, centre)
+    ],
+    "whipped_crosser": [
+        (middle_third, left_wing),
+        (attacking_third, left_wing),
+        (middle_third, right_wing),
+        (attacking_third, right_wing)
+    ],
+    "power_header": [
+        (defensive_third, centre),
+        (attacking_third, centre)
+    ],
+    "defensive_anchor": [
+        (defensive_third, centre),
+        (defensive_third, left_halfspace),
+        (defensive_third, right_halfspace),
+        (middle_third, centre)
+    ],
+    "ball_playing_cb": [
+        (defensive_third, centre),
+        (defensive_third, left_halfspace),
+        (defensive_third, right_halfspace),
+        (middle_third, left_halfspace),
+        (middle_third, right_halfspace)
+    ],
+    "mezzala": [
+        (middle_third, left_halfspace),
+        (middle_third, right_halfspace),
+        (attacking_third, left_halfspace),
+        (attacking_third, right_halfspace)
+    ],
+    "tactician": [
+        (middle_third, left_wing),
+        (middle_third, left_halfspace),
+        (middle_third, centre),
+        (middle_third, right_halfspace),
+        (middle_third, right_wing)
+    ],
+    "fullback_lb": [
+        (defensive_third, left_wing),
+        (middle_third, left_wing),
+        (attacking_third, left_wing)
+    ],
+    "fullback_rb": [
+        (defensive_third, right_wing),
+        (middle_third, right_wing),
+        (attacking_third, right_wing)
+    ],
+    "sweeper_keeper": [
+        (defensive_third, centre),
+        (middle_third, centre)
+    ]
+}
+POSITION_ZONES = {
+    "GK": [
+        (defensive_third, centre)
+    ],
+    "CB": [
+        (defensive_third, centre),
+        (defensive_third, left_halfspace),
+        (defensive_third, right_halfspace)
+    ],
+    "LB": [
+        (defensive_third, left_wing),
+        (middle_third, left_wing)
+    ],
+    "RB": [
+        (defensive_third, right_wing),
+        (middle_third, right_wing)
+    ],
+    "CDM": [
+        (defensive_third, centre),
+        (middle_third, centre)
+    ],
+    "CM": [
+        (middle_third, centre),
+        (middle_third, left_halfspace),
+        (middle_third, right_halfspace)
+    ],
+    "CAM": [
+        (middle_third, centre),
+        (attacking_third, centre)
+    ],
+    "LM": [
+        (middle_third, left_wing),
+        (middle_third, left_halfspace),
+        (middle_third, centre)
+    ],
+    "RM": [
+        (middle_third, right_wing),
+        (middle_third, right_halfspace),
+        (middle_third, centre)
+    ],
+    "LW": [
+        (middle_third, left_wing),
+        (middle_third, left_halfspace),
+        (middle_third, centre),
+        (attacking_third, left_wing),
+        (attacking_third, left_halfspace),
+        (attacking_third, centre)
+    ],
+    "RW": [
+        (middle_third, right_wing),
+        (middle_third, right_halfspace),
+        (middle_third, centre),
+        (attacking_third, right_wing),
+        (attacking_third, right_halfspace),
+        (attacking_third, centre)
+    ],
+    "ST": [
+        (middle_third, centre),
+        (attacking_third, centre)
+    ]
+}
+def drifts_to_centre(player):
+    if player.weak_foot < 4:
+        return True
+    else:
+        return False
         
     
     
