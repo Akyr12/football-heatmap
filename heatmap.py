@@ -1,10 +1,28 @@
 row=20
 col=15
 field=[]
+left_wing=0
+left_halfspace=1
+centre=2
+right_halfspace=3
+right_wing=4
+attacking_third=0  
+middle_third=1
+defensive_third=2
+def zones_thirds(i):
+  if i <= 6:
+        return  attacking_third  
+  elif i <= 12:
+        return  middle_third  
+  else:
+        return defensive_third
+def zones_lanes(j):
+    return j // 3
+  
 for i in range(row):
   rows=[]
   for j in range(col):
-    rows.append(0)
+    rows.append((zones_thirds(i),zones_lanes(j)))
   field.append(rows)
   
 for i in range(row):
@@ -27,3 +45,8 @@ for i in range(row):
       case _:
          print(".", end=" ")
   print()
+
+        
+    
+    
+    
