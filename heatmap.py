@@ -231,23 +231,34 @@ def generate_heatmap(player, field, touches=55):
         for j in range(15):
             row.append(0)
         heatmap.append(row)
-   trait_zone_pool = []
-   for trait in player.traits:
-     trait_zone_pool.extend(TRAIT_ZONES[trait])
-   for _ in range(touches) :
-     if random.random() < 0.6 or len(trait_zone_pool) == 0:
+
+    trait_zone_pool = []
+    for trait in player.traits:
+        trait_zone_pool.extend(TRAIT_ZONES[trait])
+
+    for _ in range(touches):
+        if random.random() < 0.6 or len(trait_zone_pool) == 0:
             chosen_zone = random.choice(POSITION_ZONES[player.position])
         else:
             chosen_zone = random.choice(trait_zone_pool)
+
         if drifts_to_centre(player) and random.random() < 0.3:
             third, lane = chosen_zone
             chosen_zone = (third, centre)
-       squares = get_squares_in_zone(field, chosen_zone)
+
+        squares = get_squares_in_zone(field, chosen_zone)
         i, j = random.choice(squares)
         heatmap[i][j] += 1
 
     return heatmap
 
+
+
+p1 = player("Valverde", "RM", "right", 3, ["box_to_box_rm", "whipped_crosser"])
+hm = generate_heatmap(p1, field)
+
+for row in hm:
+    print(row)
 
         
     
