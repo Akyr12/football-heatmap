@@ -231,7 +231,73 @@ def generate_heatmap(player, field, touches=55):
         heatmap[i][j] += 1
 
     return heatmap
+def print_heatmap(hm):
+    for i in range(row):
+        for j in range(col):
+            if hm[i][j] >= 3:
+                print("@", end=" ")
+            elif hm[i][j] == 2:
+                print("#", end=" ")
+            elif hm[i][j] == 1:
+                print("#", end=" ")
+            else:
+                match (i, j):
+                    case _ if (i == 0 or i == 19) and (6 <= j <= 8):
+                        print("X", end=" ")
+                    case _ if (i == 10):
+                        print("=", end=" ")
+                    case _ if ((1 <= i <= 4 or 15 <= i <= 18) and (j == 4 or j == 10)):
+                        print("|", end=" ")
+                    case _ if (i == 4 or i == 15) and (5 <= j <= 9):
+                        print("+", end=" ")
+                    case _ if (i == 0 or i == 19):
+                        print("_", end=" ")
+                    case _ if (j == 0 or j == 14):
+                        print("|", end=" ")
+                    case ((2, 7) | (17, 7)):
+                        print("*", end=" ")
+                    case _:
+                        print(".", end=" ")
+        print()
+def create_player_from_input():
+    print("\n--- Create a Player ---")
+    print("Positions:", ", ".join(POSITION_ZONES.keys()))
+    print("Traits:", ", ".join(TRAIT_ZONES.keys()))
+    print()
 
+    name = input("Player name: ").strip()
+
+    position = input("Position: ").strip().upper()
+    while position not in POSITION_ZONES:
+        print("Invalid position. Pick from:", ", ".join(POSITION_ZONES.keys()))
+        position = input("Position: ").strip().upper()
+
+    preferred_foot = input("Preferred foot (left/right): ").strip().lower()
+    weak_foot = int(input("Weak foot rating (1-5): "))
+
+    raw_traits = input("Traits (comma-separated, or press Enter for none): ").strip()
+    traits = []
+    if raw_traits != "":
+        for item in raw_traits.split(","):
+            clean_trait = item.strip().lower()
+            if clean_trait in TRAIT_ZONES:
+                traits.append(clean_trait)
+            else:
+                print(f"Skipping unknown trait: '{clean_trait}'")
+
+    return player(name, position, preferred_foot, weak_foot, traits)
+
+
+
+while True:
+    p = create_player_from_input()
+    hm = generate_heatmap(p, field)
+    print(f"\n--- {p.name} ({p.position} | WF: {p.weak_foot} | Traits: {p.traits}) ---")
+    print_heatmap(hm)
+
+    again = input("\nTest another player? (y/n): ").strip().lower()
+    if again != "y":
+        break
 
         
     
